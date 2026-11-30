@@ -486,7 +486,7 @@ export const dailyProblems = [
     "date": "2026-11-30",
     "displayDate": "Nov 30",
     "title": "Under Cover",
-    "imageUrl": "/029-the-extra-canvas.svg",,
+    "imageUrl": "/029-the-extra-canvas.svg",
     "context": "You are hosting an event in a circular outdoor venue with a diameter of 20 meters. To protect the space from rain, you hang a square canvas so that all four of its corners touch the venue's circular boundary. To increase coverage, you hang a second identical canvas directly over the first, rotated by 45 degrees.",
     "options": [
       "The circular terrain has a diameter of exactly 20 meters (d = 20).",
