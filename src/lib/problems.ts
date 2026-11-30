@@ -486,7 +486,7 @@ export const dailyProblems = [
     "date": "2026-11-30",
     "displayDate": "Nov 30",
     "title": "Under Cover",
-    "image": "029-the-extra-canvas.svg",
+    "imageUrl": "/029-the-extra-canvas.svg",,
     "context": "You are hosting an event in a circular outdoor venue with a diameter of 20 meters. To protect the space from rain, you hang a square canvas so that all four of its corners touch the venue's circular boundary. To increase coverage, you hang a second identical canvas directly over the first, rotated by 45 degrees.",
     "options": [
       "The circular terrain has a diameter of exactly 20 meters (d = 20).",
@@ -766,6 +766,22 @@ export const dailyProblems = [
     "successMessage": "Correct! 10 meters. Instead of thinking in 3D, unfold the floor (8m × 3m) and the back-side wall (8m × 3m) flat like a cardboard box. Together, they form a single flat rectangle measuring 8 meters by 6 meters. The shortest path between opposite corners is a straight diagonal line: a classic 6-8-10 right triangle.",
     "solution": "The instinct is to stay in 3D—either following the edges (8 + 3 + 3 = 14m) or crossing the floor diagonally and then climbing straight up the corner (≈ 11.54m). Both paths are too long.\n\nThe secret is to flatten the problem into 2D. Imagine the container is a cardboard box and unfold the floor (8m × 3m) together with the long side wall (8m × 3m) so they lie completely flat.\n\nNow the two surfaces form a single flat rectangle:\n- Length = 8 meters\n- Combined Width = 3m (floor) + 3m (wall) = 6 meters\n\nSince the shortest distance between two points on a flat surface is a straight line, the robot simply drives diagonally across this 8m × 6m rectangle. Using the Pythagorean theorem (or spotting the classic 3-4-5 triangle doubled):\n6² + 8² = 36 + 64 = 100\n√100 = 10 meters.",
     "plays": "New"
+  },
+  {
+    id: "045-can-you-hear-me-now",
+    date: "2026-12-16",
+    displayDate: "Dec 16",
+    title: "Can You Hear Me Now?",
+    imageUrl: "/can-you-hear-me-now.svg",
+    context: "A research base sits at the exact center of a circular satellite orbit. Three independent satellites move along this orbit at different, unsynchronized speeds.",
+    options: [
+      "Signal Rule: The base only gets a locked GPS signal when it lies strictly inside the triangle formed by the three satellites.",
+      "Randomness: At any given moment, each satellite is equally likely to be at any point on the circle."
+    ],
+    question: "What percentage of the time does the base have a locked signal?",
+    hint: "Fix the first two satellites and draw a straight line from each through the center. Where must the third satellite land to trap the base inside the triangle?",
+    answer: "25|25%|1/4|0.25",
+    successMessage: "Spot on! The base is only covered 25% of the time. Once you fix two satellites, the third must land in the exact opposite arc—which averages out to a quarter of the circle."
   },
   {
     "id": "050-the-sleeping-python",
