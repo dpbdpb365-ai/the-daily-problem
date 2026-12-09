@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 350" style="background-color: #0f172a; border-radius: 8px;">
+  <defs>
+    
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1e293b" stroke-width="1.5" />
+    </pattern>
+    
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#grid)" />
+
+  
+  <circle cx="225" cy="200" r="100" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="2.5" />
+  <text x="225" y="196" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Central Wheel</text>
+  <text x="225" y="216" fill="#94a3b8" font-family="sans-serif" font-size="13" text-anchor="middle">Radius = 4r (Fixed)</text>
+
+  
+  <circle cx="225" cy="75" r="25" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2.5" />
+  
+  <line x1="225" y1="88" x2="225" y2="62" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)" />
+
+  
+  <text x="225" y="38" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Pod (Radius = r)</text>
+
+  
+  <circle cx="225" cy="100" r="3.5" fill="#e2e8f0" />
+
+  
+  <path d="M 270 72 A 138 138 0 0 1 355 160" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrow)" />
+  <text x="342" y="102" fill="#94a3b8" font-family="sans-serif" font-size="12">Rolls around</text>
+  <text x="342" y="118" fill="#94a3b8" font-family="sans-serif" font-size="12">(no slipping)</text>
+</svg>

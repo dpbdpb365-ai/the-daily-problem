@@ -648,6 +648,7 @@ export const dailyProblems = [
     "date": "2026-12-09",
     "displayDate": "Dec 09",
     "title": "Robo Hood",
+    "imageUrl": "/038-robo-hood.svg",
     "context": "You are in a single-arrow shooting match against a robotic archer. The robot is programmed to be perfectly random: any specific physical point on the entire target has the exact same probability of being hit. The target is divided into 4 concentric scoring zones of exactly equal width. From the center outwards, the zones are worth 50, 25, 10, and 1 point.",
     "options": [
       "Assume every arrow lands somewhere on the board (no misses).",
@@ -781,14 +782,90 @@ export const dailyProblems = [
     question: "What percentage of the time does the base have a locked signal?",
     hint: "Fix the first two satellites and draw a straight line from each through the center. Where must the third satellite land to trap the base inside the triangle?",
     answer: "25|25%|1/4|0.25",
-    successMessage: "Spot on! The base is only covered 25% of the time. Once you fix two satellites, the third must land in the exact opposite arc—which averages out to a quarter of the circle."
+    successMessage: "Spot on! The base is only covered 25% of the time. Once you fix two satellites, the third must land in the exact opposite arc—which averages out to a quarter of the circle.",
+    "top": true
+  },
+  {
+    "id": "046-the-lazy-river",
+    "date": "2026-12-17",
+    "displayDate": "Dec 17",
+    "title": "The Lazy River",
+    imageUrl: "/046-the-lazy-river.svg",
+    "context": "A luxury resort is building a perfectly circular, ring-shaped canal around a central island. The architects haven't decided how big the central island will be yet, but they have one strict requirement: a rigid, 20-meter-long tour boat must be able to navigate all the way around the canal without getting stuck.",
+    "options": [
+      "The canal will have a uniform depth of exactly 2 meters throughout.",
+      "The tour boat has negligible width and cannot bend.",
+      "Assume the minimum possible canal width that still lets the boat clear the circular loop."
+    ],
+    "question": "Regardless of how big they make the central island, what is the minimum volume of water (in cubic meters, rounded to the nearest integer) needed to fill the canal?",
+    "answer": "628",
+    "hint": "Notice the question says the answer doesn't depend on the size of the island. If it works for ANY island size, what happens if you shrink the island down to a tiny single point (radius = 0)?",
+    "successMessage": "Correct! 628 m³ (exact: 200π). Since the size of the island doesn't change the answer, you can simply shrink the island down to a radius of 0. You're left with a round pond with a 20-meter diameter (radius = 10 m). Its surface area is π × 10² = 100π m². Multiply by the 2-meter depth and you get 200π ≈ 628 m³.",
+    "solution": "At first glance, this feels impossible because you aren't given the radius of the island or the width of the canal. That's the biggest clue.\n\n1. The 'Zero-Formula' Shortcut:\nThe problem states that the answer is the same regardless of the island's size. So, pick the easiest island size imaginable: shrink the central island down to a single point (radius = 0).\n\n2. Find the surface area:\nWith no island in the middle, the canal becomes a simple circular pond where a 20-meter boat can just barely spin around. That means the pond's diameter is 20 meters, and its radius is 10 meters.\nArea = π × r² = π × 10² = 100π ≈ 314.16 m².\n\n3. Multiply by the depth:\nSince the canal is 2 meters deep everywhere:\nVolume = 100π × 2 = 200π ≈ 628.32 m³.\n\n(For the math fans: For any island of radius r and outer radius R, the 20-meter boat touches the island at its midpoint, forming a right triangle where R² - r² = 10² = 100. The area of the ring is π(R² - r²), which is always 100π no matter what r is!)\n\nRounded to the nearest integer, the answer is 628.",
+    "plays": "New"
+  },
+  {
+    "id": "047-power-struggle",
+    "date": "2026-12-18",
+    "displayDate": "Dec 18",
+    "title": "Power Struggle",
+    "context": "Two independent electronic modules are plugged into the same power supply. Because of fluctuating workloads, each module randomly draws anywhere between 0 and 100 watts at any given moment (every value in that range is equally likely).",
+    "options": [
+      "The shared power supply is protected by a single fuse rated for 150 watts.",
+      "The system runs safely as long as the combined power draw of both modules does not exceed 150 watts.",
+      "The two modules operate completely independently of each other."
+    ],
+    "question": "What is the exact probability (expressed as a simplified fraction, like 'a/b') that the system runs safely without blowing the fuse?",
+    "answer": "7/8",
+    "hint": "No calculus needed. Try plotting both modules on a 100×100 grid, or look at key boundary points and use their linear behavior to take a simple average.",
+    "successMessage": "Correct! 7/8 (87.5%). Half the time, Module A draws 0–50W, so the fuse is 100% safe. The other half (50–100W), the failure risk grows linearly from 0% (at 50W) to 50% (at 100W)—averaging a 25% chance of blowing, or 75% safe. Total: (50% × 100%) + (50% × 75%) = 87.5%, or 7/8.",
+    "solution": "You don't need calculus or graphs—just split Module A's behavior in half:\n\n1. Module A is between 0W and 50W (50% of the time):\nEven if Module B hits its maximum of 100W, the total is at most 150W. The fuse is 100% safe.\n\n2. Module A is between 50W and 100W (50% of the time):\n- Just above 50W, the chance of blowing the fuse is ~0%.\n- At 100W, the fuse blows if Module B exceeds 50W, which is a 50% risk.\nSince the risk grows linearly across this range, the average chance of blowing the fuse is right in the middle: 25% (meaning it stays safe 75% of the time).\n\n3. Combine both halves:\n(50% × 100%) + (50% × 75%) = 50% + 37.5% = 87.5%, which equals 7/8.",
+    "plays": "New"
+  },
+  {
+    "id": "048-the-looper",
+    "date": "2026-12-19",
+    "displayDate": "Dec 19",
+    "title": "The Looper",
+    "imageUrl": "/048-the-looper.svg",
+    "context": "A theme park builds a bizarre new rollercoaster: a perfectly circular passenger pod that rolls—like a giant hamster wheel—all the way around the outside of a massive, stationary central wheel.",
+    "options": [
+      "The stationary central wheel has a radius exactly 4 times larger than the circular pod.",
+      "The pod rolls smoothly along the outer edge of the central wheel with zero slipping.",
+      "Count full 360-degree rotations of the pod relative to the ground (an outside observer)."
+    ],
+    "question": "By the time the circular pod completes one full lap around the giant wheel and returns to the start, how many full 360-degree rotations has it made?",
+    "answer": "5",
+    "hint": "Don't just divide the two circumferences. Instead, trace the circular path that the CENTER of the pod travels as it goes around the giant wheel.",
+    "successMessage": "Correct! 5 full rotations. Most people instinctively answer 4, since the central wheel is 4 times larger. However, the pod isn't rolling on a flat track—it's rolling around a curved one. Its center travels along a circle of radius 5r (4r + 1r), which forces it to spin 5 times: 4 from rolling along the edge, plus 1 extra rotation from orbiting the central wheel.",
+    "solution": "Almost everyone's first instinct is 4—after all, the central wheel's circumference is 4 times larger than the pod's. Here is why it's actually 5:\n\n1. Track the center of the pod:\nLet the pod have radius r, so the giant central wheel has radius 4r. Because their edges are always touching, the distance from the center of the giant wheel to the center of the pod is always 4r + r = 5r.\n\n2. Measure the distance traveled:\nAs the pod makes one full lap around the wheel, its center traces a circle of radius 5r.\nThe total distance its center travels is 2π(5r) = 10πr.\n\n3. Divide by the pod's circumference:\nOne full rotation of the pod moves its center forward by one circumference (2πr). To cover a distance of 10πr without slipping, the pod must complete 10πr / 2πr = 5 full rotations.",
+    "plays": "New"
+  },
+  {
+    "id": "049-unhappy-meal",
+    "date": "2026-12-20",
+    "displayDate": "Dec 20",
+    "title": "Unhappy Meal",
+    "context": "A fast-food chain just released 6 different limited-edition dinosaur toys in their Happy Meals. Your 6-year-old has entered full tantrum mode and refuses to stop screaming until they own all 6 dinosaurs. Worse yet, they refuse to eat any of the food—and since you hate wasting food, you're eating every single burger yourself.",
+    "options": [
+      "Each Happy Meal comes with one burger and one sealed, random toy—all 6 dinosaurs are equally likely (1-in-6 chance).",
+      "The cashier refuses to let you peek inside the bags or swap duplicates.",
+      "You keep buying Happy Meals (and eating the burgers) one by one until the collection is complete."
+    ],
+    "question": "On average, how many burgers should you expect to eat before you finally collect all 6 dinosaurs? (Give the exact decimal)",
+    "answer": "14.7",
+    "hint": "Think of the probability of getting a different dinaosaur at each new meal",
+    "successMessage": "Correct! 14.7 burgers. Adding the expected tries for each new toy gives 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 14.7. (And yes, you can't literally buy 0.7 of a burger—it's the expected average across many attempts!)",
+    "solution": "Instead of calculating every possible sequence of duplicate toys, split the quest into 6 separate stages—one for each new dinosaur you need.\n\nThe core rule: if an event has probability p, you need 1/p tries on average to succeed.\n\n1. 1st new toy: 6/6 chance → 1 burger\n2. 2nd new toy: 5/6 chance → 6/5 = 1.2 burgers\n3. 3rd new toy: 4/6 chance → 6/4 = 1.5 burgers\n4. 4th new toy: 3/6 chance → 6/3 = 2 burgers\n5. 5th new toy: 2/6 chance → 6/2 = 3 burgers\n6. 6th (final) toy: 1/6 chance → 6/1 = 6 burgers\n\nBecause averages add up cleanly (linearity of expectation), just sum the stages:\n1 + 1.2 + 1.5 + 2 + 3 + 6 = 14.7 burgers.\n\n(The cruelest part of parenting math: chasing that very last dinosaur costs you 6 burgers on average—almost half the entire feast!)",
+    "plays": "New",
+    "top": true
   },
   {
     "id": "050-the-sleeping-python",
     "date": "2026-12-21",
     "displayDate": "Dec 21",
     "title": "The Sleeping Python",
-    "image": "050-the-sleeping-python.svg",
+    "imageUrl": "050-the-sleeping-python.svg",
     "context": "A researcher observes a python sleeping on a flat rock, coiled tightly into a solid, flat spiral with no gaps between its coils. To estimate its length without disturbing it, she measures the coil from above.",
     "options": [
       "The coiled snake forms a flat circle with a diameter of 40 cm.",
