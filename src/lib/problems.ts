@@ -986,7 +986,7 @@ export const dailyProblems = [
     "successMessage": "Correct! 30 m². No matter where the tower sits inside a rectangle, any pair of opposite triangles always covers exactly half the room. Since North + South = 18 + 32 = 50 m², East + West must also equal 50 m². Subtract the 20 m² East zone, and you get 30 m².",
     "solution": "At first glance, it feels impossible because you don't know the length, width, or coordinates of the laser tower. That's the shortcut.\n\n1. Pair up the opposite zones (North + South):\nBoth triangles have the exact same base: the width of the room (W). Together, their heights add up to the full length of the room (L).\nArea(North) + Area(South) = ½ × W × L = exactly half of the entire room.\n\n2. Find the area of half the room:\n18 m² + 32 m² = 50 m².\n\n3. Apply the exact same logic to East + West:\nSince North + South takes up half the room, the remaining two zones (East + West) must take up the other half—which is also 50 m².\n\nEast + West = 50 m²\n20 + West = 50 m²\nWest = 30 m².",
     "plays": "New"
-  }
+  },
   {
     "id": "060-new-years-table",
     "date": "2026-12-31",
