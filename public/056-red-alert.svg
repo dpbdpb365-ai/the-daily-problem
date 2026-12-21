@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 350" style="background-color: #0f172a; border-radius: 8px;">
+  <defs>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1e293b" stroke-width="1.5" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="100%" height="100%" fill="url(#grid)" />
+
+  
+  <rect x="50" y="65" width="350" height="220" fill="#0f172a" fill-opacity="0.6" stroke="#3b82f6" stroke-width="2.5" />
+
+  
+  <g stroke="#ef4444" stroke-width="2.5" stroke-linecap="round">
+    <line x1="260" y1="144.2" x2="50" y2="65" />
+    <line x1="260" y1="144.2" x2="400" y2="65" />
+    <line x1="260" y1="144.2" x2="400" y2="285" />
+    <line x1="260" y1="144.2" x2="50" y2="285" />
+  </g>
+
+  
+  <circle cx="50" cy="65" r="3.5" fill="#60a5fa" />
+  <circle cx="400" cy="65" r="3.5" fill="#60a5fa" />
+  <circle cx="400" cy="285" r="3.5" fill="#60a5fa" />
+  <circle cx="50" cy="285" r="3.5" fill="#60a5fa" />
+
+  
+  <circle cx="260" cy="144.2" r="8" fill="#ef4444" fill-opacity="0.25" />
+  <circle cx="260" cy="144.2" r="4.5" fill="#ef4444" stroke="#0f172a" stroke-width="1.5" />
+
+  
+  <g font-family="sans-serif" text-anchor="middle">
+    
+    <text x="237" y="96" fill="#94a3b8" font-size="11" font-weight="bold">NORTH</text>
+    <text x="237" y="114" fill="#cbd5e1" font-size="15" font-weight="bold">18 m²</text>
+
+    
+    <text x="237" y="232" fill="#94a3b8" font-size="11" font-weight="bold">SOUTH</text>
+    <text x="237" y="250" fill="#cbd5e1" font-size="15" font-weight="bold">32 m²</text>
+
+    
+    <text x="354" y="166" fill="#94a3b8" font-size="11" font-weight="bold">EAST</text>
+    <text x="354" y="184" fill="#cbd5e1" font-size="15" font-weight="bold">20 m²</text>
+
+    
+    <text x="120" y="162" fill="#fbbf24" font-size="11" font-weight="bold">WEST</text>
+    <text x="120" y="188" fill="#fbbf24" font-size="22" font-weight="bold">?</text>
+  </g>
+
+  
+  <g transform="translate(310, 20)">
+    <rect x="0" y="0" width="120" height="26" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="60" y="17" fill="#cbd5e1" font-family="sans-serif" font-size="12" text-anchor="middle">Rectangular Vault</text>
+  </g>
+</svg>

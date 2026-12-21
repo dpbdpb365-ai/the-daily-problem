@@ -110,6 +110,18 @@ export default function Home() {
     }
   }, [todayStr, yesterdayStr]);
 
+  const normalizeNumberString = (raw: string): string => {
+    let s = raw.trim().toLowerCase().replace(/[$€£%\s]/g, '');
+    // Si usa coma como decimal (ej. "14,7" o "0,25"), la convierte a punto
+    if (/^-?\d+,\d{1,2}$/.test(s)) {
+      s = s.replace(',', '.');
+    } else {
+      // Si no, quita comas de miles (ej. "1,000")
+      s = s.replace(/,/g, '');
+    }
+    return s;
+  };
+
   const parseNumeric = (val: string): number | null => {
     if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(val)) {
       const [num, den] = val.split('/').map(Number);
@@ -121,12 +133,24 @@ export default function Home() {
     return null;
   };
 
-  const matchesRounded = (inputNum: number, targetNum: number): boolean => {
+  const matchesWithTolerance = (
+    inputNum: number,
+    targetNum: number,
+    allowMargin: boolean
+  ): boolean => {
+    // Coincidencia exacta
     if (Math.abs(inputNum - targetNum) < 1e-6) return true;
-    if (inputNum === Number(targetNum.toFixed(2))) return true;
-    if (inputNum === Number(targetNum.toFixed(1))) return true;
+    if (!allowMargin) return false;
+
+    // Acepta redondeos exactos a 2 decimales, 1 decimal o entero (si es >= 1)
+    if (Math.abs(inputNum - Number(targetNum.toFixed(2))) < 1e-6) return true;
+    if (Math.abs(inputNum - Number(targetNum.toFixed(1))) < 1e-6) return true;
     if (targetNum >= 1 && inputNum === Math.round(targetNum)) return true;
-    return false;
+
+    // Margen de error: ±0.1 para números >= 1 (ej. 14.7 o 87.5%)
+    // y ±0.01 para decimales < 1 (ej. 0.875)
+    const tolerance = Math.abs(targetNum) < 1 ? 0.01 + 1e-6 : 0.1 + 1e-6;
+    return Math.abs(inputNum - targetNum) <= tolerance;
   };
 
   const handleToggleHint = () => {
@@ -139,29 +163,48 @@ export default function Home() {
   const handleSubmit = () => {
     if (isSolved) return;
 
-    const hasPercent = answer.includes('%');
-    const cleanInput = answer.replace(/[%$,\s]/g, '').toLowerCase();
+    const inputHasPercent = answer.includes('%');
+    const cleanInput = normalizeNumberString(answer);
     if (!cleanInput) return;
 
-    const validAnswers = activeProblem.answer
-      .split('|')
-      .map(a => a.replace(/[%$,\s]/g, '').toLowerCase());
-
+    const rawValidAnswers = activeProblem.answer.split('|');
     const inputNum = parseNumeric(cleanInput);
 
-    const isCorrect = validAnswers.some((expected) => {
-      if (cleanInput === expected) return true;
+    const isCorrect = rawValidAnswers.some((rawExpected) => {
+      const expectedHasPercent = rawExpected.includes('%');
+      const cleanExpected = normalizeNumberString(rawExpected);
 
-      const expectedNum = parseNumeric(expected);
+      if (cleanInput === cleanExpected) return true;
+
+      const expectedNum = parseNumeric(cleanExpected);
       if (inputNum === null || expectedNum === null) return false;
 
-      if (Math.abs(inputNum - expectedNum) < 1e-6) return true;
+      // Permite margen si la respuesta esperada es fracción, decimal o porcentaje
+      // (mantiene estrictos los enteros exactos como 5, 24 o 180)
+      const isNonInteger =
+        cleanExpected.includes('/') ||
+        cleanExpected.includes('.') ||
+        expectedHasPercent;
 
-      if (expected.includes('/')) {
-        if (hasPercent) {
-          return matchesRounded(inputNum, expectedNum * 100);
+      // 1. Comparación directa (ej. 7/8 === 14/16 === 0.875, o 14.7 ≈ 14.6)
+      if (matchesWithTolerance(inputNum, expectedNum, isNonInteger)) {
+        return true;
+      }
+
+      // 2. El usuario puso "%" y la respuesta esperada es fracción o decimal <= 1
+      // (ej. espera "7/8" o "0.875" y el usuario escribe "87.5%" o "88%")
+      if (inputHasPercent && !expectedHasPercent && expectedNum <= 1) {
+        if (matchesWithTolerance(inputNum, expectedNum * 100, true)) {
+          return true;
         }
-        return matchesRounded(inputNum, expectedNum);
+      }
+
+      // 3. La respuesta esperada tiene "%" y el usuario puso decimal o fracción
+      // (ej. espera "25%" y el usuario escribe "0.25" o "1/4")
+      if (expectedHasPercent && !inputHasPercent) {
+        if (matchesWithTolerance(inputNum, expectedNum / 100, true)) {
+          return true;
+        }
       }
 
       return false;
@@ -221,9 +264,9 @@ export default function Home() {
   const handleShare = () => {
     const problemNumber = activeProblem.id.split('-')[0];
     const isPerfect = attemptHistory.length === 1 && attemptHistory[0] === 'correct';
-const track = isPerfect
-  ? "✔ 1st Try"
-  : attemptHistory.map((event) => symbolMap[event]).join(" ");
+    const track = isPerfect
+      ? "✔ 1st Try"
+      : attemptHistory.map((event) => symbolMap[event]).join(" ");
     const paceEmoji = includeTime ? getPaceEmoji(elapsedSeconds) : "";
     const streakText = streak > 1 ? `🔥 ${streak}` : "";
 

@@ -865,7 +865,7 @@ export const dailyProblems = [
     "date": "2026-12-21",
     "displayDate": "Dec 21",
     "title": "The Sleeping Python",
-    "imageUrl": "050-the-sleeping-python.svg",
+    "imageUrl": "/050-the-sleeping-python.svg",
     "context": "A researcher observes a python sleeping on a flat rock, coiled tightly into a solid, flat spiral with no gaps between its coils. To estimate its length without disturbing it, she measures the coil from above.",
     "options": [
       "The coiled snake forms a flat circle with a diameter of 40 cm.",
@@ -877,6 +877,131 @@ export const dailyProblems = [
     "hint": "Don't try to calculate the length of a spiral. Instead, think about the total surface area the snake covers from above.",
     "successMessage": "Correct! 314 cm (just over 3 meters). Instead of wrestling with spiral equations, you just equate the area of the circle (πr²) to the area of the uncoiled snake (Length × Width).",
     "solution": "Calculating the exact arc length of an Archimedean spiral requires calculus, but there is a simple geometric shortcut: conservation of area.\n\n1. Area of the coiled circle:\nSince the diameter is 40 cm, the radius is r = 20 cm.\nArea = π × r² = π × 20² = 400π cm².\n\n2. Area of the uncoiled snake:\nIf you stretched the snake out straight, it would roughly form a long rectangle with a width of 4 cm and a length of L.\nArea = 4 × L.\n\n3. Equate both areas:\n4 × L = 400π\nL = 100π ≈ 314.16 cm.\n\nRounded to the nearest integer, the python is 314 cm long.",
+    "plays": "New"
+  },
+  {
+    "id": "051-zero-tolerance",
+    "date": "2026-12-22",
+    "displayDate": "Dec 22",
+    "title": "Zero Tolerance",
+    "context": "You are trying to crack a high-security vault designed by an eccentric mathematician. The note taped to the keypad says: 'Multiply every whole number from 1 to 100 (1 × 2 × 3 × ... × 100). The passcode is the exact number of zeros at the very end of the result.' You pull out your calculator, type it in, and it immediately flashes OVERFLOW ERROR.",
+    "options": [
+      "Only count the consecutive zeros at the very end of the number (trailing zeros), not any zeros that appear in the middle.",
+      "The full product is 158 digits long—way too big to calculate by hand."
+    ],
+    "question": "What is the exact passcode to unlock the vault?",
+    "answer": "24",
+    "hint": "Every trailing zero comes from multiplying by 10 (a pair of 2 and 5). You have more than enough 2s, so just count the 5s—and watch out for numbers that hide more than one 5.",
+    "successMessage": "Correct! 24. Every trailing zero comes from a factor of 10 (2 × 5). Since even numbers give you plenty of 2s, you just count the 5s: there are 20 multiples of 5 between 1 and 100, plus 4 extra 5s hidden inside 25, 50, 75, and 100. Total: 20 + 4 = 24.",
+    "solution": "You don't need to calculate the 158-digit number—you only need to count how many times it can be multiplied by 10.\n\n1. Break 10 into prime factors:\nEvery 10 is made from one 2 and one 5 (2 × 5 = 10). Between 1 and 100, half the numbers are even, so you have way more 2s than you'll ever need. The number of 5s is the bottleneck.\n\n2. Count the multiples of 5:\n100 ÷ 5 = 20 numbers (5, 10, 15, ... up to 100). Each of these contributes at least one factor of 5.\n\n3. Catch the hidden extras (multiples of 25):\nFour of those numbers are actually divisible by 25 (5 × 5): 25, 50, 75, and 100. Each of them sneaks in a second factor of 5.\n\nAdd them up: 20 + 4 = 24 trailing zeros. The passcode is 24.",
+    "plays": "New"
+  },
+  {
+    "id": "052-escalated-quickly",
+    "date": "2026-12-23",
+    "displayDate": "Dec 23",
+    "title": "Escalated Quickly",
+    "context": "You and your friend are rushing through the airport to catch a connecting flight and hop onto an upward-moving escalator. You walk up at a steady pace and take 30 steps to reach the top. Your friend—walking at exactly twice your speed—takes 40 steps to reach the top.",
+    "options": [
+      "Both of you walk at a constant speed without stopping.",
+      "The escalator moves upward at a constant speed the entire time.",
+      "Count only the visible steps from the bottom landing to the top landing."
+    ],
+    "question": "If the escalator suddenly broke down and stopped moving, how many total visible steps would you have to climb from bottom to top?",
+    "answer": "60",
+    "hint": "Compare how much time each of you spent on the escalator. Since your friend walked twice as fast, how does their travel time compare to yours—and what does that tell you about the escalator's speed?",
+    "successMessage": "Correct! 60 steps. Taking 40 steps at twice your speed took your friend the same time it takes you to take 20 steps. Because they spent 10 units of time less on the escalator and the escalator did 10 fewer steps of work for them, the escalator moves at your exact walking speed. You took 30 steps, and it carried you 30 more: 60 total.",
+    "solution": "You don't need to know the escalator's speed in feet per second—just compare your travel times in 'step-seconds' (the time it takes you to take 1 step).\n\n1. Compare travel times:\n- You took 30 steps at your normal pace → 30 units of time.\n- Your friend took 40 steps at twice your pace → 40 ÷ 2 = 20 units of time.\n\n2. Find the escalator's speed:\nYour friend climbed 10 more steps than you (40 vs. 30), which means the escalator did 10 fewer steps of work for them.\nWhy? Because they spent 10 fewer units of time on it (20 vs. 30).\nThat means in 10 units of time, the escalator moves 10 steps—so it moves at your exact walking speed (1 step per unit of time).\n\n3. Count the total steps:\nDuring your 30 units of time, you walked 30 steps and the escalator moved another 30 steps for you.\n30 + 30 = 60 visible steps in total.",
+    "plays": "New"
+  },
+  {
+    "id": "053-full-stack",
+    "date": "2026-12-24",
+    "displayDate": "Dec 24",
+    "title": "Full Stack",
+    "context": "A weekend hackathon just closed registration with 105 programmers and 175 designers. To keep the competition fair, the organizers want to split everyone into the maximum possible number of identical teams.",
+    "options": [
+      "Every team must have the exact same number of programmers and the exact same number of designers.",
+      "Every single participant must be assigned to a team (no one is left out)."
+    ],
+    "question": "What is the maximum number of identical teams the organizers can form?",
+    "answer": "35",
+    "hint": "The number of teams has to divide both 105 and 175 evenly—which means it must also divide the difference between them.",
+    "successMessage": "Correct! 35 teams. The greatest common divisor of 105 and 175 is 35, giving you 35 identical teams of 3 programmers and 5 designers each.",
+    "solution": "To split both groups evenly with no leftovers, the number of teams must divide both 105 and 175—meaning we need their Greatest Common Divisor (GCD).\n\n1. The fast shortcut (subtracting):\nAny number that divides both 105 and 175 must also divide their difference:\n175 - 105 = 70\n\nNow repeat with 105 and 70:\n105 - 70 = 35\n\n2. Check if 35 works for both:\n- 105 ÷ 35 = 3 programmers per team\n- 175 ÷ 35 = 5 designers per team\n\nSince 3 and 5 share no common factors other than 1, you can't split them any further. The maximum is 35 teams.",
+    "plays": "New"
+  },
+  {
+    "id": "054-to-me-from-me",
+    "date": "2026-12-25",
+    "displayDate": "Dec 25",
+    "title": "To: Me, From: Me",
+    "context": "At your massive Italian family Christmas, 50 relatives—including twelve cousins you're pretty sure you've never met—throw their names into a Santa hat for a Secret Santa gift exchange. One by one, everyone reaches in and pulls out a single random name without putting it back.",
+    "options": [
+      "Every possible arrangement of the 50 names is equally likely.",
+      "Nobody swaps slips if they accidentally draw their own name."
+    ],
+    "question": "On average, how many family members should you expect to draw their own name?",
+    "answer": "1",
+    "hint": "Don't try to calculate the odds of 1, 2, or 3 matches happening together. Instead, look at the chance for just one single person—and remember that averages add up directly.",
+    "successMessage": "Correct! Exactly 1 person on average. Each of the 50 relatives has a 1-in-50 chance of drawing their own name, and 50 × (1/50) = 1. Even crazier: the answer is still 1 whether there are 5 people or 5 million!",
+    "solution": "You might expect the answer to shrink as the family gets bigger, or require messy probability trees. Instead, use the magic of linearity of expectation:\n\n1. Focus on one person:\nPick any single relative—say, your cousin Alex. Out of the 50 names in the hat, there is an equal chance Alex gets any of them. So Alex has a 1/50 chance of drawing their own name.\n\n2. Add up the averages:\nEven though one person's draw affects the remaining names in the hat, expected values (averages) always add up cleanly—even for dependent events.\n\nSince all 50 family members have the exact same 1/50 chance:\n50 people × (1/50) = 1 person on average.\n\n(The best part: the group size cancels out completely. Whether it's a small dinner of 4 or a stadium of 80,000, the expected number of people who draw themselves is always 1.)",
+    "plays": "New",
+    "top"= true
+  },
+  {
+    "id": "055-fair-and-square",
+    "date": "2026-12-26",
+    "displayDate": "Dec 26",
+    "title": "Fair and Square",
+    "imageUrl": "/055-fair-and-square.svg",
+    "context": "You're sitting at a coffee shop fidgeting with two identical square coasters, each measuring 10 cm × 10 cm. You place one corner of the top coaster directly on the exact center of the bottom coaster, then rotate it at a random 32° angle.",
+    "options": [
+      "Both coasters are perfect 10 cm × 10 cm squares.",
+      "One corner of the top coaster sits on the exact center point of the bottom coaster.",
+      "The coasters lie completely flat on the table."
+    ],
+    "question": "What is the exact area (in cm²) of the overlapping region?",
+    "answer": "25",
+    "hint": "Don't reach for trigonometry. Imagine rotating the top coaster until its edges line up straight with the bottom coaster—what happens to the small triangle you lose on one side compared to the one you gain on the other?",
+    "successMessage": "Correct! 25 cm². No matter what angle you rotate the top coaster to, the small triangle sticking out on one side is an exact match for the empty triangle on the other. The overlap is always exactly one-quarter of the coaster: 100 ÷ 4 = 25 cm².",
+    "solution": "The 32° angle is a complete red herring—you don't need sines, cosines, or a calculator.\n\n1. Picture the 'straight' version first:\nIf you rotated the top coaster so its edges were parallel to the bottom coaster, it would cleanly cover the bottom-right quarter of the bottom coaster.\n\n2. Now tilt it by 32°:\nAs you rotate the top coaster around the center point, a small triangular slice of that bottom-right quarter gets uncovered on the right—while an identical triangular slice gets covered on the bottom-left.\n\n3. Why they're always identical:\nBecause a square has 90° rotational symmetry around its center, rotating any line from the center by 90° maps one side of the square directly onto the next. The two triangles always have the exact same angles and side lengths.\n\nSo the overlapping area never changes as you spin it—it's always 1/4 of the coaster's total area:\n(10 × 10) ÷ 4 = 25 cm².",
+    "plays": "New"
+  },
+  {
+    "id": "056-red-alert",
+    "date": "2026-12-27",
+    "displayDate": "Dec 27",
+    "title": "Red Alert",
+    "imageUrl": "/056-red-alert.svg",
+    "context": "A high-security museum installs a single laser tower somewhere off-center inside a rectangular vault. The tower fires four continuous laser beams straight to the four corners of the room, dividing the floor into four triangular security zones: North, South, East, and West.",
+    "options": [
+      "The North laser zone covers exactly 18 m².",
+      "The South laser zone covers exactly 32 m².",
+      "The East laser zone covers exactly 20 m²."
+    ],
+    "question": "Without knowing the room's dimensions or the exact position of the tower, what is the exact area (in m²) of the West security zone?",
+    "answer": "30",
+    "hint": "Look at the North and South triangles together. They share the exact same base (the width of the room), and what do their two heights add up to?",
+    "successMessage": "Correct! 30 m². No matter where the tower sits inside a rectangle, any pair of opposite triangles always covers exactly half the room. Since North + South = 18 + 32 = 50 m², East + West must also equal 50 m². Subtract the 20 m² East zone, and you get 30 m².",
+    "solution": "At first glance, it feels impossible because you don't know the length, width, or coordinates of the laser tower. That's the shortcut.\n\n1. Pair up the opposite zones (North + South):\nBoth triangles have the exact same base: the width of the room (W). Together, their heights add up to the full length of the room (L).\nArea(North) + Area(South) = ½ × W × L = exactly half of the entire room.\n\n2. Find the area of half the room:\n18 m² + 32 m² = 50 m².\n\n3. Apply the exact same logic to East + West:\nSince North + South takes up half the room, the remaining two zones (East + West) must take up the other half—which is also 50 m².\n\nEast + West = 50 m²\n20 + West = 50 m²\nWest = 30 m².",
+    "plays": "New"
+  }
+  {
+    "id": "060-new-years-table",
+    "date": "2026-12-31",
+    "displayDate": "Dec 31",
+    "title": "New Year's Eve Dinner",
+    "context": "You're ringing in the New Year at a big family dinner with 9 people seated around a perfectly circular table. There are no place cards, so everyone grabs a seat completely at random.",
+    "options": [
+      "All 9 chairs are evenly spaced around the round table.",
+      "Every possible seating arrangement is equally likely."
+    ],
+    "question": "What is the exact probability (in percentage) that you and your favorite cousin end up sitting right next to each other?",
+    "answer": "25",
+    "hint": "Don't count every possible way to seat all 9 people. Just sit down in any chair first, then look at what's left for your cousin.",
+    "successMessage": "Correct! 25%. Once you take any seat at the round table, there are 8 empty chairs left for your cousin—and exactly 2 of them are right next to you. 2 out of 8 is 25%.",
+    "solution": "It's tempting to divide by 9 (and get stuck with repeating decimals like 11.1% or 22.2%), or to calculate 9! seating permutations. You don't need any of that.\n\n1. Sit down first:\nBecause the table is a circle, every single chair is identical. It doesn't matter which one you pick—just sit down.\n\n2. Count the remaining chairs:\nWith you seated, there are 8 empty chairs left for your cousin to choose from, all equally likely.\n\n3. Count the winning spots:\nExactly 2 of those 8 chairs are next to you (one on your left, one on your right).\n\n2 ÷ 8 = 1/4 = 25%.",
     "plays": "New"
   }
 ];
