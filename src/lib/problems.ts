@@ -947,7 +947,7 @@ export const dailyProblems = [
     "successMessage": "Correct! Exactly 1 person on average. Each of the 50 relatives has a 1-in-50 chance of drawing their own name, and 50 × (1/50) = 1. Even crazier: the answer is still 1 whether there are 5 people or 5 million!",
     "solution": "You might expect the answer to shrink as the family gets bigger, or require messy probability trees. Instead, use the magic of linearity of expectation:\n\n1. Focus on one person:\nPick any single relative—say, your cousin Alex. Out of the 50 names in the hat, there is an equal chance Alex gets any of them. So Alex has a 1/50 chance of drawing their own name.\n\n2. Add up the averages:\nEven though one person's draw affects the remaining names in the hat, expected values (averages) always add up cleanly—even for dependent events.\n\nSince all 50 family members have the exact same 1/50 chance:\n50 people × (1/50) = 1 person on average.\n\n(The best part: the group size cancels out completely. Whether it's a small dinner of 4 or a stadium of 80,000, the expected number of people who draw themselves is always 1.)",
     "plays": "New",
-    "top"= true
+    "top": true
   },
   {
     "id": "055-fair-and-square",
