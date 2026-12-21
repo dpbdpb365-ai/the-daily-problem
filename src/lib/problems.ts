@@ -988,6 +988,60 @@ export const dailyProblems = [
     "plays": "New"
   },
   {
+    "id": "057-ctrl-lazy",
+    "date": "2026-12-28",
+    "displayDate": "Dec 28",
+    "title": "Ctrl+Lazy",
+    "context": "Your boss asks you to prepare a spreadsheet with exactly 100 identical template rows before a 5:00 PM deadline. You currently have 1 single row ready. Instead of copying and pasting rows one by one, you decide to use only two fast keyboard commands:",
+    "options": [
+      "Select All & Duplicate: Instantly doubles the total number of rows currently in the sheet.",
+      "Delete Row: Removes exactly 1 row from the sheet.",
+      "You can use either command in any order, as many times as you want."
+    ],
+    "question": "What is the minimum number of commands it takes to get exactly 100 rows?",
+    "answer": "10",
+    "hint": "Don't try to build forward from 1—you'll end up guessing when to delete.",
+    "successMessage": "Correct! 10 commands. Working backwards from 100 to 1 makes the optimal path obvious: divide by 2 whenever the number is even, and add 1 whenever it's odd (100 → 50 → 25 → 26 → 13 → 14 → 7 → 8 → 4 → 2 → 1). Reverse that, and you get the fastest route in 10 steps.",
+    "solution": "Climbing forward from 1 to 100 is a guessing game because it's hard to know when to delete a row. The shortcut is to flip the problem and work backwards from 100 down to 1.\n\nIn reverse, your two commands become:\n- Reverse Duplicate: Divide by 2 (only possible when the number is even).\n- Reverse Delete: Add 1.\n\nTo shrink 100 down to 1 as fast as possible, always divide by 2 when you can, and add 1 only when you're forced to (on odd numbers):\n1. 100 ÷ 2 = 50\n2. 50 ÷ 2 = 25\n3. 25 + 1 = 26\n4. 26 ÷ 2 = 13\n5. 13 + 1 = 14\n6. 14 ÷ 2 = 7\n7. 7 + 1 = 8\n8. 8 ÷ 2 = 4\n9. 4 ÷ 2 = 2\n10. 2 ÷ 2 = 1\n\nNow just read it in reverse (1 → 2 → 4 → 8 → 7 → 14 → 13 → 26 → 25 → 50 → 100). Exactly 10 commands.",
+    "plays": "New"
+  },
+  {
+    "id": "058-feel-the-churn",
+    "date": "2026-12-29",
+    "displayDate": "Dec 29",
+    "title": "Feel the Churn",
+    "context": "A popular boutique gym has reached a steady state: its total active membership never changes, staying at exactly 1,000 members every single month. Looking at the sign-up data, the owner notices a very clear split in customer behavior:",
+    "options": [
+      "Exactly 200 new people sign up for a membership every month.",
+      "Half of all new sign-ups are 'tourists' who cancel after exactly 1 month.",
+      "The other half are 'regulars' who stick around for the long haul."
+    ],
+    "question": "On average, how many months does a 'regular' member stay subscribed to the gym?",
+    "answer": "9",
+    "hint": "Separate the 1,000 active members into two buckets.",
+    "successMessage": "Correct! 9 months. Out of 200 monthly sign-ups, 100 are tourists who leave after 1 month—meaning they only account for 100 of the 1,000 active members at any time. The remaining 900 active members are regulars, entering at 100 per month, which means each regular stays an average of 9 months.",
+    "solution": "You can solve this cleanly in two ways:\n\nMethod 1: Split the active members (Little's Law)\n- Total active members = 1,000.\n- 100 tourists join each month and stay for 1 month, so at any given moment, there are exactly 100 × 1 = 100 tourists on the roster.\n- That leaves 1,000 - 100 = 900 active 'regulars'.\n- Since 100 new regulars join every month, to maintain a pool of 900 active regulars, each one must stay for 900 ÷ 100 = 9 months on average.\n\nMethod 2: The overall average\n- Overall, 1,000 active members with 200 joining (and leaving) per month means the average member stays 1,000 ÷ 200 = 5 months.\n- Since half stay 1 month and half stay X months: (1 + X) ÷ 2 = 5 → X = 9 months.",
+    "plays": "New"
+  },
+  {
+    "id": "059-head-start",
+    "date": "2026-12-30",
+    "displayDate": "Dec 30",
+    "title": "Head Start",
+    "context": "You're designing an oval running track made of two parallel straightaways connected by two identical semicircular turns. Because the outer lanes have wider curves, runners in outer lanes need a staggered start so everyone runs the exact same 1-lap distance:",
+    "options": [
+      "Lane 2 is positioned exactly 1 meter farther out from the center than Lane 1.",
+      "You don't know the length of the straightaways or the radius of the turns.",
+      "Both runners stay in their own lanes for one complete lap."
+    ],
+    "question": "How many meters ahead of the Lane 1 runner must the Lane 2 runner start so they run the exact same distance? (Round to 2 decimal places)",
+    "answer": "6.28",
+    "hint": "Ignore the straightaways—both runners cover the exact same straight distance. Combine the two semicircular turns into one full circle, and compare the circumference of a circle with radius R versus radius R + 1.",
+    "successMessage": "Correct! 6.28 meters (2π). The straightaways cancel out completely, and the two semicircular turns form one full circle. Increasing a circle's radius by 1 meter always adds 2π ≈ 6.28 meters to its circumference—no matter how big or small the track is.",
+    "solution": "It feels like you need to know the size of the track, but both the straightaways and the radius cancel out completely.\n\n1. The straightaways: Both runners run the exact same straight distance (2L), so the difference there is 0.\n2. The curves: Two identical semicircles combine to form one full circle.\n   - Lane 1's curve distance = 2πR\n   - Lane 2's curve distance = 2π(R + 1) = 2πR + 2π\n\nSubtract Lane 1 from Lane 2:\n(2πR + 2π) - 2πR = 2π ≈ 6.28 meters.\n\nWhether it's a tiny indoor track or a track built around the entire Earth, moving 1 meter outward always adds exactly 2π (≈ 6.28) meters to a lap.",
+    "plays": "New"
+  },
+  {
     "id": "060-new-years-table",
     "date": "2026-12-31",
     "displayDate": "Dec 31",
